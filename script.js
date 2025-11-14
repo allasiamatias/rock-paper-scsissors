@@ -1,3 +1,18 @@
+const btnRock = document.querySelector(".rock")
+const btnPaper = document.querySelector(".paper")
+const btnScissors = document.querySelector(".scissors")
+let userChoice = document.querySelector(".user-choice")
+let computerChoice = document.querySelector(".computer-choice")
+let battleResult = document.querySelector(".battle-result")
+let computerScore = document.querySelector(".computer-score")
+let userScore = document.querySelector(".user-score")
+
+btnRock.addEventListener("click", HandleHumanChoice)
+
+btnPaper.addEventListener("click", HandleHumanChoice)
+
+btnScissors.addEventListener("click",HandleHumanChoice)
+
 function getComputerChoice(){
     let number = Math.floor(Math.random()*3) + 1
     let choice = ""
@@ -8,101 +23,68 @@ function getComputerChoice(){
     } else if (number === 3){
         return choice = "Scissors"
     }
-
     return choice
 }
 
-
-function getHumanChoice(){
-    let choice = Number(prompt(`Ingrese el numero deseado:
-        1 - Rock
-        2 - Paper
-        3 - Scissors`))
-        
-        if(choice === 1){
-            return choice = "Rock"
-        }else if(choice === 2){
-            return choice = "Paper"
-        } else if (choice === 3){
-            return choice = "Scissors"
-        }
-        
-        return choice
+function HandleHumanChoice(e){
+    let option = e.target.dataset.option
+    let computerOption = getComputerChoice()
+    computerChoice.textContent = computerOption
+    userChoice.textContent = option.charAt(0).toUpperCase() + option.slice(1)
+    let result = playRound(option,computerOption)
+    if (result === "Computer Wins"){
+        computerScore.textContent = Number(computerScore.textContent) +1
+    } else if(result === "User Wins"){
+        userScore.textContent = Number(userScore.textContent) +1
     }
-    
+    battleResult.textContent = result
+
+    if(userScore.textContent === "5"){
+        battleResult.textContent = "USER WINS THE GAME"
+        userScore.textContent = "0"
+        computerScore.textContent = "0"
+    }else if( computerScore.textContent === "5"){
+        battleResult.textContent = "COMPUTER WINS THE GAME"
+        userScore.textContent = "0"
+        computerScore.textContent = "0"
+    }
+}
     
 
-    let humanScore = 0
-    let computerScore = 0
-
-function playRound(humanChoice,computerChoice){
-    
+function playRound(userChoice,computerChoice){
     let message = ""
-    switch(humanChoice){
-        case "Rock":
-            if(computerChoice === "Rock"){
-                message = `Draw
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
-            } else if(computerChoice === "Paper"){
-                computerScore += 1
-                message = `Paper wins, Computer wins
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
-            } else if (computerChoice === "Scissors"){
-                humanScore += 1
-                message = `Rock wins, Human wins
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
+    switch (userChoice.toLowerCase()){
+        case "rock":
+            if(computerChoice.toLowerCase() === "rock"){
+                message = "Draw"
+            } else if(computerChoice.toLowerCase() === "paper"){
+                message = "Computer Wins"
+            } else if(computerChoice.toLowerCase() === "scissors"){
+                message = "User Wins"
             }
             break
-        case "Paper":
-            if(computerChoice === "Paper"){
-                message = `Draw
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
-            } else if(computerChoice === "Scissors"){
-                computerScore += 1
-                message = `Scissors wins, Computer wins
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
-            } else if (computerChoice === "Rock"){
-                humanScore += 1
-                message = `Paper wins, Human wins
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
+        
+        case "paper":
+            if(computerChoice.toLowerCase() === "paper"){
+                message = "Draw"
+            } else if(computerChoice.toLowerCase() === "scissors"){
+                message = "Computer Wins"
+            } else if(computerChoice.toLowerCase() === "rock"){
+                message = "User Wins"
             }
             break
-        case "Scissors":
-            if(computerChoice === "Scissors"){
-                message = `Draw
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
-            } else if(computerChoice === "Rock"){
-                computerScore += 1
-                message = `Rock wins, Computer wins
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
-            } else if (computerChoice === "Paper"){
-                humanScore +=1
-                message = `Scissors wins, Human wins
-                Human Score: ${humanScore}
-                Computer Score: ${computerScore}`
+
+        case "scissors":
+            if(computerChoice.toLowerCase() === "scissors"){
+                message = "Draw"
+            } else if(computerChoice.toLowerCase() === "rock"){
+                message = "Computer Wins"
+            } else if(computerChoice.toLowerCase() === "paper"){
+                message = "User Wins"
             }
             break
-        }
+    }
     return message
 }
 
 
-function playGame(){
-    let round
-    for(let i = 0; i < 5; i++){
-        let computerChoice = getComputerChoice()
-        let humanChoice = getHumanChoice()
-        round =playRound(humanChoice,computerChoice)
-        console.log(round)
-    }
-    return round
-}
-playGame()

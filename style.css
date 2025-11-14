@@ -1,0 +1,47 @@
+h1{
+    text-align: center;
+}
+
+.option-btn{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 4rem;
+}
+.option-btn button{
+    padding: 1rem 2rem;
+}
+
+.score-data{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 4rem;
+}
+.score-data p{
+    text-decoration: underline;
+}
+
+.score-data span{
+    font-weight: bold;
+
+}
+
+.battle{
+    display: flex;
+    justify-content: space-around;
+}
+
+.computer-data, .user-data{
+    display: flex;
+    flex-direction: column;
+    align-items:center ;
+}
+.computer ,.user {
+    display: flex;
+    flex-direction: column;
+    align-items:center ;
+}
+
+.result{
+    text-align: center;
+    margin: 2rem
+}
